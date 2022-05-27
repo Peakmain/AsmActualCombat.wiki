@@ -9,7 +9,6 @@ Welcome to the AsmActualCombat wiki!
 - 默认包含防止多次点击事件的处理
 - 可动态设置方法对点击事件处理之前进行拦截，目前只支持对setOnClickListener进行拦截
 #### 隐私方法调用处理
-- 对调用隐私方法的方法体清空，如：设备id,Mac地址等
 - 对调用隐私方法的方法体替换成自己的方法(支持动态替换方法)，如：设备id,Mac地址等
 
 #### 辅助功能
@@ -186,16 +185,12 @@ public String testLogMethodStackMapFrame(int a) {
 }
 ```
 
-#### 清空/替换方法体
-##### 默认支持清空或替换的方法
-- 获取设备id
-- 获取getMeid
-- 获取connectionInfo
-- 获取Mac地址
-- IP地址
-- 获取AndroidId
+#### 替换方法体
+##### 默认支持替换的方法
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-182ce79711554781.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 ##### 白名单
-如果想让某个类不被替换或者不被清空，可以在whiteList中添加，如：
+如果想让某个类不被替换，可以在whiteList中添加，如：
 ```
 monitorPlugin {
     whiteList = [
@@ -206,20 +201,12 @@ monitorPlugin {
 ```
 >**必须写到具体某个类**,只写到包名不可用，如：上面代码写到com.peakmain.asmactualcombat.utils并不能起到白名单作用
 
-##### 清空方法体
-###### 使用方式
-- 使用方式app.gradle中设置methodStatus为2
-```
-monitorPlugin {
-    methodStatus = 2
-}
-```
 ##### 替换方法体
 ###### 使用方式
-- 使用方式app.gradle中设置methodStatus为3
+- 使用方式app.gradle中设置methodStatus为1
 ```
 monitorPlugin {
-    methodStatus = 3
+    methodStatus = 1
 }
 ```
 ###### 自定义替换方法的返回值
@@ -295,8 +282,8 @@ SensorsDataAPI.getInstance().setOnReplaceMethodListener(new OnReplaceMethodListe
     }
 });
 ```
-##### 验证清空/替换方法体
-我这里就以清空方法体为例了，为了验证，我APP引入了极光推送的
+##### 验证替换方法体
+为了验证，我APP引入了极光推送的
 ###### 未使用前
 **自身的APP**
 ![image.png](https://upload-images.jianshu.io/upload_images/9387746-201740ee78a34d60.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
@@ -318,7 +305,7 @@ SensorsDataAPI.getInstance().setOnReplaceMethodListener(new OnReplaceMethodListe
 ![image.png](https://upload-images.jianshu.io/upload_images/9387746-d21483ddfbd84339.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ![image.png](https://upload-images.jianshu.io/upload_images/9387746-94df9d33ca3ea45a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-##### 使用清空后
+###### 使用替换后
 - 添加依赖,app的build.gradle
 ```
 monitorPlugin {
@@ -326,20 +313,19 @@ monitorPlugin {
             "com.peakmain.asmactualcombat.utils.TestUtils",
             "com.peakmain.plugin"
     ]
-    methodStatus = 2//清空方法体
+    methodStatus = 1//替换方法体
     disableStackMapFrame = false
 }
 ```
 **自身App**
-
-![image.png](https://upload-images.jianshu.io/upload_images/9387746-6dcdcf3e292c1663.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![image.png](https://upload-images.jianshu.io/upload_images/9387746-844b1e34b899abd0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-ef84606b0a293e47.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-969eccde2d421d1d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 可以发现白名单生效了
 
 **极光推送**
-![image.png](https://upload-images.jianshu.io/upload_images/9387746-8c4fd56ada253721.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![image.png](https://upload-images.jianshu.io/upload_images/9387746-b67180aea3a5c541.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-bbae93b58fb63ec8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-ea24e896713f2c4d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 
 #### 关于我
