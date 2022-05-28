@@ -1,5 +1,8 @@
 Welcome to the AsmActualCombat wiki!
 # AsmActualCombat
+- 项目地址：https://github.com/Peakmain/AsmActualCombat
+- **使用文档链接**:https://github.com/Peakmain/AsmActualCombat/wiki
+
 ### 功能介绍
 #### ASM全埋点功能
 -  $AppStart事件：应用程序启动启动事件。
@@ -21,11 +24,15 @@ Welcome to the AsmActualCombat wiki!
 Add it in your root build.gradle at the end of repositories:
 ```
 buildscript {
+  repositories {
+    maven {
+      url "https://plugins.gradle.org/m2/"
+    }
+  }
   dependencies {
     classpath "io.github.peakmain:plugin:1.1.1"
   }
 }
-
 apply plugin: "com.peakmain.plugin"
 ```
 **拦截事件sdk的依赖**
@@ -78,6 +85,13 @@ SensorsDataAPI.getInstance().setOnUploadSensorsDataListener { state: Int, data: 
 }
 ```
 #### 在要拦截的页面设置拦截事件
+- 需要在app.gradle中添加拦截包名前缀,比如我的项目前缀是com.peakmain
+```
+monitorPlugin {
+     ...
+    interceptPackageName = "com.peakmain"
+}
+```
 目前只支持setOnClickListener事件拦截
 ```
  SensorsDataAPI.getInstance().setOnUserAgreementListener(new SensorsDataAPI.OnUserAgreementListener() {
@@ -300,9 +314,10 @@ SensorsDataAPI.getInstance().setOnReplaceMethodListener(new OnReplaceMethodListe
 - cn/jiguang/w/d的getDeviceId
 
 - 我就不带大家看所有的了，我们挑几个
-看cn/jiguang/f/a的getConnectionInfo和cn/jiguang/f/a的getDeviceId
+看cn/jiguang/f/a的getMacAddress和cn/jiguang/f/a的getDeviceId
 - 因为我们看不到源码，我们只能通过字节码去看
-![image.png](https://upload-images.jianshu.io/upload_images/9387746-d21483ddfbd84339.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](https://upload-images.jianshu.io/upload_images/9387746-f5c573d850902f5b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 
 ![image.png](https://upload-images.jianshu.io/upload_images/9387746-94df9d33ca3ea45a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ###### 使用替换后
