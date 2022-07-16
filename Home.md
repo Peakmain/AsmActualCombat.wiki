@@ -30,7 +30,7 @@ buildscript {
     }
   }
   dependencies {
-    classpath "io.github.peakmain:plugin:1.1.1"
+    classpath "io.github.peakmain:plugin:1.1.2"
   }
 }
 apply plugin: "com.peakmain.plugin"
