@@ -5,10 +5,10 @@ Welcome to the AsmActualCombat wiki!
 
 ### 功能介绍
 #### ASM全埋点功能
--  $AppStart事件：应用程序启动启动事件。
--  $AppEnd事件:应用程序退出事件。
-- $AppViewScreen事件:应用程序页面浏览事件
-- $AppClick 事件:应用程序控件（View）点击事件,如:ImageView,Button,Dialog等
+- AppStart事件：应用程序启动启动事件。
+- AppEnd事件:应用程序退出事件。
+- AppViewScreen事件:应用程序页面浏览事件
+- AppClick 事件:应用程序控件（View）点击事件,如:ImageView,Button,Dialog等
 - 默认包含防止多次点击事件的处理
 - 可动态设置方法对点击事件处理之前进行拦截，目前只支持对setOnClickListener进行拦截
 #### 隐私方法调用处理
@@ -49,7 +49,7 @@ Add it in your root build.gradle at the end of repositories:
 - Step 2. Add the dependency
 ```
 	dependencies {
-	       implementation 'com.github.Peakmain:AsmActualCombat:1.1.1'
+	       implementation 'com.github.Peakmain:AsmActualCombat:1.1.2'
 	}
 ```
 ### 使用文档
@@ -67,13 +67,13 @@ peakmainPlugin.disableAppClick=false
 ```
 SensorsDataAPI.getInstance().setOnUploadSensorsDataListener { state: Int, data: String ->
     when (state) {
-            //$AppStart事件
+            //AppStart事件
         SensorsDataConstants.APP_START_EVENT_STATE,
-            //$AppEnd事件
+            //AppEnd事件
         SensorsDataConstants.APP_END__EVENT_STATE,
-            //$AppViewScreen事件
+            //AppViewScreen事件
         SensorsDataConstants.APP_VIEW_SCREEN__EVENT_STATE,
-            //$AppClick 事件
+            //AppClick 事件
         SensorsDataConstants.APP_VIEW_CLICK__EVENT_STATE
         -> if (BuildConfig.DEBUG) {
             Log.e("TAG", "埋点\n$data")
