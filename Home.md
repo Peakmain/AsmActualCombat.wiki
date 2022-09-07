@@ -20,6 +20,8 @@ Welcome to the AsmActualCombat wiki!
 - 打印方法的Frame
 - 可动态配置是否开启插件，默认是开启
 ### 怎样使用
+#### 旧版本添加方式
+
 **ASM插件依赖**
 Add it in your root build.gradle at the end of repositories:
 ```
@@ -33,6 +35,7 @@ buildscript {
     classpath "io.github.peakmain:plugin:1.1.2"
   }
 }
+
 apply plugin: "com.peakmain.plugin"
 ```
 **拦截事件sdk的依赖**
@@ -49,9 +52,45 @@ Add it in your root build.gradle at the end of repositories:
 - Step 2. Add the dependency
 ```
 	dependencies {
-	       implementation 'com.github.Peakmain:AsmActualCombat:1.1.2'
+	       implementation 'com.github.Peakmain:AsmActualCombat:1.1.3'
 	}
 ```
+#### 新版本添加方式
+
+**settings.gradle**
+```
+pluginManagement {
+    repositories {
+        //插件依赖
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        //sdk仓库
+        maven { url 'https://jitpack.io' }
+    }
+}
+```
+
+**插件依赖**
+
+根目录下的build.gradle文件
+```
+plugins {
+    //插件依赖和版本
+    id "io.github.peakmain" version "1.1.2" apply false
+}
+```
+**sdk版本依赖**
+
+```
+implementation 'com.github.Peakmain:AsmActualCombat:1.1.3'
+```
+
 ### 使用文档
 #### Application中初始化
 ```
