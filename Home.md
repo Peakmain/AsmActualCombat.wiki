@@ -123,6 +123,9 @@ SensorsDataAPI.getInstance().setOnUploadSensorsDataListener { state: Int, data: 
     }
 }
 ```
+![image](https://user-images.githubusercontent.com/26482737/199659353-b075269a-74fc-403b-8ecd-b841ce12f146.png)
+
+
 #### 在要拦截的页面设置拦截事件
 - 需要在app.gradle中添加拦截包名前缀,比如我的项目前缀是com.peakmain
 ```
